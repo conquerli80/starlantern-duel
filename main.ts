@@ -1,9 +1,11 @@
-// Starlantern Duel: a lantern-market card duel. The House Lantern reveals a celestial card
-// (Sun/Moon/Star/Comet trump cycle, ranks I-X, Mirror Pairs, Eclipse wilds); you answer from a
-// fanned hand of five against a candle timer, chaining combo multipliers up to x8 across seven
-// sky themes. Mirror Pairs raise a Lantern Shield that absorbs one lost duel, and every level
-// ends with a Gatekeeper boss duel: two House cards that must be beaten one after the other.
-// All art is procedural SVG/CSS, sound is WebAudio synth, no assets, no network.
+// Starlantern Duel: a lantern-market card duel in three modes (Campaign across seven sky
+// themes, Endless Night waves, and a seeded Daily Lantern shuffle). The House Lantern reveals
+// a celestial card (Sun/Moon/Star/Comet trump cycle, ranks I-X, Mirror Pairs, Eclipse wilds);
+// you answer from a fanned hand of five against a candle timer, chaining combo multipliers up
+// to x8. Mirror Pairs raise a Lantern Shield that absorbs one lost duel, and every level ends
+// with a Gatekeeper boss duel: two House cards beaten one after the other. Rank-based foil
+// tiers, per-suit illustration variants, twelve achievements and a settings panel round it
+// out. All art is procedural SVG/CSS, sound is WebAudio synth, no assets, no network.
 // This entrypoint packages the offline game and its screenshots for judging.
 const starlanternTitle = 'Starlantern Duel';
 console.log(`${starlanternTitle}: lighting the market lanterns for the judges.`);
