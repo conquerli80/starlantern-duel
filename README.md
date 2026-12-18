@@ -11,17 +11,23 @@ no network), and every sound is synthesized with WebAudio.
 
 **The trump cycle:** Sun ☀ > Moon ☾ > Star ★ > Comet ☄ > Sun. Same suit,
 higher rank (I–X) wins; trump suit wins at any rank; the same rank in any
-suit is a **Mirror Pair** worth triple; from level 2 the **Eclipse** wild
-card beats everything. Wins chain into a **combo multiplier up to ×8** with
-particle bursts and floating scores; lose a duel — or let the candle die —
-and one of your three lanterns goes dark. Eight wins clear the level, relight
-a lantern, and shift the sky: dusk indigo, midnight, aurora, festival dawn,
-ember night, each with a faster candle and a bolder House.
+suit is a **Mirror Pair** worth triple — and it raises a **🛡 Lantern Shield**
+that absorbs your next lost duel instead of a lantern (or pays +250 if
+already raised); from level 2 the **Eclipse** wild card beats everything.
+Wins chain into a **combo multiplier up to ×8** with particle bursts and
+floating scores; lose a duel — or let the candle die — and one of your three
+lanterns goes dark. At seven wins the **⚔ Gatekeeper** takes the table with
+**two House cards**: beat them one after the other on an extended candle
+(+3s back after the first) for a big bonus to clear the level, relight a
+lantern, and shift the sky: dusk indigo, midnight, aurora, festival dawn,
+ember night, jade river festival, violet tempest — each with a faster candle
+and a bolder House, then the seven skies cycle faster still.
 
 Redraw your whole hand once per duel for −2 seconds. Mouse or keys 1–5,
 ←/→ + Enter, D redraw, P pause, M mute, H help, R restart. Holo sheen and
 3D tilt on hover, swaying lantern strings, drifting embers, pentatonic win
-chimes that climb with your combo.
+chimes that climb with your combo, a low drum sting when the Gatekeeper
+arrives, and a glassy shimmer when your shield takes the hit.
 
 ## Run it
 

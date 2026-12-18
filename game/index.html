@@ -22,6 +22,9 @@
   #stage[data-theme="aurora"]   #sky { background:linear-gradient(180deg,#02141f 0%,#06303a 34%,#0b5560 58%,#177a68 80%,#2c9a6b 100%); }
   #stage[data-theme="dawn"]     #sky { background:linear-gradient(180deg,#241048 0%,#57256b 36%,#a03a63 60%,#e06a4a 82%,#f7a94b 100%); }
   #stage[data-theme="ember"]    #sky { background:linear-gradient(180deg,#12041f 0%,#2c0a33 38%,#57163a 64%,#8a2432 85%,#b84a28 100%); }
+  #stage[data-theme="jade"]     #sky { background:linear-gradient(180deg,#02181c 0%,#06383a 36%,#0a5c50 60%,#12805e 82%,#3aa86b 100%); }
+  #stage[data-theme="tempest"]  #sky { background:linear-gradient(180deg,#0d0221 0%,#2a0a52 34%,#4a1478 58%,#7a1f6e 80%,#a8325e 100%); }
+  #stage[data-theme="tempest"] #aurora { opacity:.55; filter:blur(18px) hue-rotate(70deg); }
   #aurora { position:absolute; inset:-10% -10% 30% -10%; opacity:0; transition:opacity 1.2s;
     background:
       radial-gradient(55% 42% at 28% 30%, rgba(80,255,190,.34), transparent 70%),
@@ -57,11 +60,11 @@
   /* ---------- HUD ---------- */
   #hud { position:absolute; top:0; left:0; right:0; z-index:30; padding:14px 22px 0;
          display:flex; align-items:flex-start; gap:14px; }
-  #logo { line-height:1; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+  #logo { line-height:1; text-shadow:0 2px 14px rgba(0,0,0,.6); flex:none; }
   #logo .t1 { font-size:26px; white-space:nowrap; font-weight:700; letter-spacing:.5px;
     background:linear-gradient(180deg,#fff3cf,#ffc95e 55%,#e08a2e); -webkit-background-clip:text;
     background-clip:text; color:transparent; filter:drop-shadow(0 2px 6px rgba(0,0,0,.55)); }
-  #logo .t2 { font-size:12.5px; letter-spacing:4.5px; color:#ffd9a0; margin-top:3px; font-style:italic; }
+  #logo .t2 { font-size:11.5px; letter-spacing:3.4px; color:#ffd9a0; margin-top:3px; font-style:italic; white-space:nowrap; }
   .pill { display:flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px;
     background:linear-gradient(180deg, rgba(46,28,92,.88), rgba(24,14,58,.88));
     border:1px solid rgba(255,205,120,.45); box-shadow:0 6px 18px rgba(0,0,0,.45),
@@ -117,6 +120,30 @@
   #houseLabel { position:absolute; left:50%; top:112px; transform:translateX(-50%); z-index:12;
     font-size:14px; letter-spacing:5px; color:#ffe3ae; text-shadow:0 2px 10px rgba(0,0,0,.8); white-space:nowrap; }
   #houseSlot { position:absolute; left:50%; top:308px; transform:translate(-50%,-50%); z-index:10; }
+  /* Gatekeeper boss duel: two House cards side by side */
+  #houseSlot.boss { display:flex; gap:30px; align-items:center; }
+  #duelRing { transition:width .5s ease, height .5s ease, border-color .5s ease; }
+  #duelRing.bossRing { width:540px; height:386px; border-color:rgba(255,140,90,.65);
+    background:radial-gradient(circle, rgba(255,120,60,.34) 0%, rgba(200,50,60,.16) 48%, transparent 70%);
+    box-shadow:0 0 64px rgba(255,110,60,.5), inset 0 0 70px rgba(255,110,60,.3); }
+  #houseLabel.bossLabel { color:#ffb59a; font-size:17px; letter-spacing:4px;
+    text-shadow:0 0 18px rgba(255,110,60,.9), 0 2px 10px rgba(0,0,0,.85); }
+  .card.bossCard { width:174px; height:244px; }
+  .card.bossCard .art { height:148px; }
+  .card.bossLeft { transform:rotate(-4deg); }
+  .card.bossRight { transform:rotate(4deg); }
+  .card.waiting { filter:brightness(.7) saturate(.75) drop-shadow(0 14px 22px rgba(0,0,0,.6)); }
+  .card.activeBoss { filter:drop-shadow(0 18px 28px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,130,70,.95)); }
+  .card.defeated { filter:grayscale(.8) brightness(.55) drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+  .bossCheck { position:absolute; z-index:6; top:-16px; right:-14px; width:44px; height:44px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:25px; font-weight:700; color:#0d3d1e;
+    background:radial-gradient(circle at 34% 30%, #d8ffd8, #5ee88a 58%, #1fa855);
+    border:2px solid #eaffea; box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 22px rgba(80,255,150,.7); }
+  /* Lantern Shield pill */
+  #shieldPill { opacity:.38; filter:grayscale(.7); transition:opacity .3s, filter .3s, box-shadow .3s; }
+  #shieldPill.on { opacity:1; filter:none; color:#b8fff2; border-color:rgba(120,255,230,.8);
+    box-shadow:0 0 22px rgba(60,230,210,.65), inset 0 1px 0 rgba(255,255,255,.35); }
   #vsBadge { position:absolute; left:50%; top:452px; transform:translate(-50%,-50%) rotate(-6deg); z-index:14;
     width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
     font-size:21px; font-weight:700; font-style:italic; color:#431f04;
@@ -267,6 +294,7 @@
     <div class="spacer"></div>
     <div class="pill"><small id="levelLabel">LEVEL 1</small><div id="levelPips"></div></div>
     <div class="pill" id="lives"></div>
+    <div class="pill" id="shieldPill" title="Mirror Pair raises a shield that absorbs one lost duel">🛡<small>SHIELD</small></div>
     <button class="hbtn" id="pauseBtn">⏸ Pause (P)</button>
     <button class="hbtn" id="muteBtn">🔊 (M)</button>
   </div>
@@ -284,8 +312,10 @@
     <div id="heroFan"></div>
     <div class="ovText">The House Lantern reveals a celestial card — answer from your hand
       before the candle burns down. <b>Sun ☀ &gt; Moon ☾ &gt; Star ★ &gt; Comet ☄ &gt; Sun</b>;
-      same suit, higher rank wins; same rank is a <b>Mirror Pair</b>. Chain wins for a
-      <b>combo up to ×8</b> — but lose three lanterns and the market goes dark.</div>
+      same suit, higher rank wins; same rank is a <b>Mirror Pair</b> and raises a
+      <b>🛡 Lantern Shield</b>. Chain wins for a <b>combo up to ×8</b>, then face the
+      <b>⚔ Gatekeeper</b> — beat both of its cards to clear the level. Lose three
+      lanterns and the market goes dark.</div>
     <button class="bigBtn" id="startBtn">🏮 Light the Lanterns</button>
     <div class="keys">Mouse or keys 1–5 · ←/→ + Enter · D redraw · P pause · M mute · H help</div>
   </div>
@@ -316,10 +346,14 @@
       ☀ <b>Sun</b> banishes <b>Moon</b> ☾ · ☾ <b>Moon</b> outshines <b>Star</b> ★ ·
       ★ <b>Star</b> outlasts <b>Comet</b> ☄ · ☄ <b>Comet</b> eclipses <b>Sun</b> ☀<br>
       Same suit: higher rank (I–X) wins. Trump suit wins at any rank.<br>
-      Same rank, any suit: <b>Mirror Pair</b> — always wins, triple points.<br>
+      Same rank, any suit: <b>Mirror Pair</b> — always wins, triple points, and
+      raises a <b>🛡 Lantern Shield</b> that absorbs your next lost duel
+      (or +250 if already shielded).<br>
       <b>Eclipse</b> (level 2+) beats everything. Wins build your combo (up to ×8)
-      and light the level pips; 8 wins clears the level and relights a lantern.<br>
-      Lose or run out of candle: a lantern goes dark. Three dark = game over.<br>
+      and light the level pips. At 7 wins the <b>⚔ Gatekeeper</b> appears with
+      <b>two cards</b> — beat them one after the other (extra candle time, big
+      bonus) to clear the level and relight a lantern.<br>
+      Lose or run out of candle: a lantern goes dark (shield first). Three dark = game over.<br>
       <b>Redraw</b> (D) swaps your whole hand once per duel for −2 seconds.
     </div>
     <button class="bigBtn" id="helpBtn">Back to the Market</button>
@@ -334,7 +368,10 @@
 <script>
 "use strict";
 /* ================= Starlantern Duel — original lantern-market card duel =================
-   No assets, no network: SVG card art, CSS scene, WebAudio synth. ?demo=1..4 stages shots. */
+   Trump cycle duels vs the House Lantern; Mirror Pairs raise a Lantern Shield;
+   each level ends with a Gatekeeper boss duel (two House cards, beaten in turn);
+   seven sky themes. No assets, no network: SVG card art, CSS scene, WebAudio
+   synth. ?demo=1..4 stages the judge screenshots. */
 const $ = s => document.querySelector(s);
 const stage = $("#stage");
 function fit(){ const s = Math.min(innerWidth/1280, innerHeight/800);
@@ -551,6 +588,16 @@ const Sound = {
   level(){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=> this.tone(f, i*.11, .7, "triangle", .16));
     this.tone(261.63, 0, 1.1, "sine", .10); },
   over(){ [392,329.63,261.63,196].forEach((f,i)=> this.tone(f, i*.22, .8, "triangle", .15)); },
+  boss(){ /* Gatekeeper entrance: low drum strokes under a minor sting */
+    [0,.28,.56].forEach(t => { this.tone(98, t, .5, "sine", .30, 49);
+      this.tone(147, t, .34, "triangle", .12, 73); });
+    [220,261.63,311.13].forEach((f,i)=> this.tone(f, .1 + i*.14, .8, "sawtooth", .05)); },
+  bossDown(){ [261.63,329.63,392,523.25,659.25,783.99].forEach((f,i)=>
+      this.tone(f, i*.09, .8, "triangle", .17));
+    this.tone(130.81, 0, 1.2, "sine", .16); this.tone(1046.5, .55, .9, "sine", .09); },
+  shieldUp(){ [659.25,987.77,1318.5].forEach((f,i)=> this.tone(f, i*.07, .6, "sine", .13)); },
+  shieldBreak(){ [1568,1174.7,880,659.25].forEach((f,i)=> this.tone(f, i*.06, .4, "triangle", .12));
+    this.tone(2093, 0, .5, "sine", .06, 1046); },
   ambience(){ if (this.ambTimer || !this.ctx) return;
     const notes = [261.63,329.63,392,493.88,587.33];
     const pluck = () => { if (!this.muted && G.state === "playing")
@@ -607,10 +654,19 @@ const LEVELS = [ null,
   { time:9,   houseMin:4, houseMax:9,  theme:"aurora",   name:"Aurora Arcade" },
   { time:7.5, houseMin:5, houseMax:10, theme:"dawn",     name:"Festival Dawn" },
   { time:6,   houseMin:6, houseMax:10, theme:"ember",    name:"Ember Night" },
+  { time:5.5, houseMin:6, houseMax:10, theme:"jade",     name:"Jade River Festival" },
+  { time:5,   houseMin:7, houseMax:10, theme:"tempest",  name:"Violet Tempest" },
 ];
-const levelCfg = lv => LEVELS[Math.min(lv, 5)];
+/* Past level 7 the seven skies cycle again while the candle keeps shrinking. */
+function levelCfg(lv){
+  if (lv <= 7) return LEVELS[lv];
+  const base = LEVELS[1 + ((lv - 1) % 7)];
+  return { time:Math.max(4.2, 5 - (lv - 7) * .2), houseMin:7, houseMax:10,
+           theme:base.theme, name:base.name + " II" };
+}
 const G = { state:"title", score:0, shownScore:0, streak:0, bestCombo:1, lives:3,
   level:1, winsInLevel:0, totalWins:0, deck:[], hand:[], house:null,
+  boss:false, bossPhase:0, housePair:[], bossWins:0, shield:false,
   timeLeft:0, timeMax:12, redrawUsed:false, sel:2, busy:false, lastTickSec:-1,
   best:+(localStorage.getItem("starlantern-best") || 0) };
 const comboMult = () => Math.min(G.streak + 1, 8);
@@ -661,6 +717,32 @@ function renderHand(deal){
 }
 function renderHouse(flip){
   const slot = $("#houseSlot"); slot.innerHTML = "";
+  const label = $("#houseLabel"), ring = $("#duelRing");
+  if (G.boss && G.housePair.length === 2){
+    /* Gatekeeper: both cards on the table, the live one lit, the other waiting */
+    slot.className = "boss"; ring.classList.add("bossRing");
+    label.className = "bossLabel";
+    label.textContent = G.bossPhase === 0
+      ? "⚔  THE GATEKEEPER — BEAT BOTH CARDS  ⚔"
+      : "⚔  ONE DOWN — BEAT THE SECOND CARD  ⚔";
+    G.housePair.forEach((card, i) => {
+      const el = cardEl(card, true);
+      el.classList.add("bossCard", i === 0 ? "bossLeft" : "bossRight");
+      if (i < G.bossPhase){
+        el.classList.add("defeated");
+        const chk = document.createElement("div");
+        chk.className = "bossCheck"; chk.textContent = "✓"; el.appendChild(chk);
+      } else if (i === G.bossPhase){
+        el.classList.add("activeBoss");
+        if (flip) el.classList.add("flipIn");
+      } else el.classList.add("waiting");
+      slot.appendChild(el);
+    });
+    return;
+  }
+  slot.className = ""; ring.classList.remove("bossRing");
+  label.className = "";
+  label.innerHTML = "✦ &nbsp;THE HOUSE LANTERN PLAYS&nbsp; ✦";
   if (!G.house) return;
   const el = cardEl(G.house, true);
   if (flip) el.classList.add("flipIn");
@@ -674,6 +756,7 @@ function renderHUD(){
   $("#levelLabel").textContent = `LEVEL ${G.level}`;
   [...$("#levelPips").children].forEach((p,i)=> p.classList.toggle("on", i < G.winsInLevel));
   [...$("#lives").children].forEach((l,i)=> l.classList.toggle("out", i >= G.lives));
+  $("#shieldPill").classList.toggle("on", G.shield);
   $("#deckVal").textContent = G.deck.length;
   const frac = Math.max(G.timeLeft / G.timeMax, 0);
   $("#timerBar").style.width = (frac*100).toFixed(1) + "%";
@@ -698,20 +781,39 @@ function showOverlay(id){
 function startGame(){
   Sound.init(); Sound.ambience();
   Object.assign(G, { score:0, shownScore:0, streak:0, bestCombo:1, lives:3, level:1,
-    winsInLevel:0, totalWins:0, sel:2, busy:false });
+    winsInLevel:0, totalWins:0, sel:2, busy:false,
+    boss:false, bossPhase:0, housePair:[], bossWins:0, shield:false });
   G.deck = buildDeck(1);
   G.hand = Array.from({length:5}, drawCard);
   stage.dataset.theme = levelCfg(1).theme;
   showOverlay(null); G.state = "playing";
   renderHand(true); nextDuel(true);
 }
+const HINT_NORMAL = "Beat the House card — click a card or press 1–5 · ☀ Sun > ☾ Moon > ★ Star > ☄ Comet > ☀ · same rank = Mirror Pair + 🛡 Shield!";
+const HINT_BOSS = "⚔ Gatekeeper duel — beat BOTH cards, one play each · Mirror Pair raises your 🛡 Shield · D redraws once";
 function nextDuel(first){
-  G.house = houseCard();
-  G.timeMax = G.timeLeft = levelCfg(G.level).time;
+  /* The 8th win of a level is the Gatekeeper: two House cards, beaten in turn. */
+  G.boss = G.winsInLevel >= 7;
+  G.bossPhase = 0;
+  if (G.boss){
+    const a = houseCard(); let b = houseCard(), guard = 0;
+    while (b.suit === a.suit && guard++ < 12) b = houseCard();
+    G.housePair = [a, b]; G.house = a;
+    G.timeMax = G.timeLeft = levelCfg(G.level).time * 1.7 + 2;
+  } else {
+    G.housePair = []; G.house = houseCard();
+    G.timeMax = G.timeLeft = levelCfg(G.level).time;
+  }
   G.redrawUsed = false; G.busy = false; G.lastTickSec = -1;
   $("#redrawBtn").style.opacity = 1; $("#redrawBtn").style.pointerEvents = "auto";
+  $("#hint").textContent = G.boss ? HINT_BOSS : HINT_NORMAL;
   Sound.flip(); renderHouse(true); renderHand(false); renderHUD();
-  if (first) banner("Beat the House card!");
+  if (G.boss){
+    banner("⚔ GATEKEEPER DUEL ⚔"); Sound.boss();
+    stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
+    burst(430, 300, ["#ff9a5e","#ff5e6e","#ffd76e"], 40, 5.6);
+    burst(850, 300, ["#ff9a5e","#ff5e6e","#ffd76e"], 40, 5.6);
+  } else if (first) banner("Beat the House card!");
 }
 function playCard(i){
   if (G.state !== "playing" || G.busy || i < 0 || i >= G.hand.length) return;
@@ -725,37 +827,74 @@ function playCard(i){
   setTimeout(() => resolve(mine, verdict, el), 430);
 }
 function resolve(mine, verdict, playedEl){
-  const houseEl = $("#houseSlot .card");
+  const houseEl = $("#houseSlot .activeBoss") || $("#houseSlot .card");
+  const wasBoss = G.boss, phase = G.bossPhase;
   if (verdict.win){
     const mult = comboMult();
     const speedBonus = Math.round(50 * Math.max(G.timeLeft,0) / G.timeMax);
-    const pts = verdict.base * mult + speedBonus;
-    G.score += pts; G.streak++; G.totalWins++; G.winsInLevel++;
+    let pts = verdict.base * mult + speedBonus;
+    const bossDown = wasBoss && phase === 1;
+    if (bossDown) pts += 400 + 200 * G.level; /* Gatekeeper bonus */
+    /* Mirror Pair raises the Lantern Shield (or pays out if already raised) */
+    let shieldNote = "";
+    if (verdict.kind === "mirror"){
+      if (!G.shield){ G.shield = true; shieldNote = "🛡 SHIELD RAISED!"; }
+      else { pts += 250; shieldNote = "🛡 +250"; }
+    }
+    G.score += pts; G.streak++; G.totalWins++;
+    if (!wasBoss || bossDown) G.winsInLevel++; /* boss phase 1 of 2 is not a level win yet */
+    if (bossDown) G.bossWins++;
     G.bestCombo = Math.max(G.bestCombo, comboMult());
     playedEl.classList.add("winGlow"); if (houseEl) houseEl.classList.add("loseDim");
     const s = mine.suit === "eclipse" ? {c1:"#ffd76e",c2:"#f79c2e"} : suitById(mine.suit);
-    burst(640, 330, [s.c1, s.c2, "#ffe9b0", "#ffffff"], verdict.kind === "rank" ? 46 : 80,
-          verdict.kind === "rank" ? 5.2 : 7);
+    burst(640, 330, [s.c1, s.c2, "#ffe9b0", "#ffffff"],
+          bossDown ? 130 : verdict.kind === "rank" ? 46 : 80,
+          bossDown ? 8.4 : verdict.kind === "rank" ? 5.2 : 7);
+    if (bossDown){
+      burst(360, 260, ["#ffd76e","#ff8ab8","#5ee8d2","#ffffff"], 70, 7);
+      burst(920, 260, ["#ffd76e","#ff8ab8","#5ee8d2","#ffffff"], 70, 7);
+    }
     floatScore("+" + pts.toLocaleString("en-US"), 848, 296);
-    if (verdict.kind === "mirror"){ banner("✦ MIRROR PAIR! ✦"); Sound.mirror(); }
+    if (shieldNote){
+      floatScore(shieldNote, 640, 196);
+      setTimeout(()=> Sound.shieldUp(), 260);
+    }
+    if (bossDown){ banner("⚔ GATEKEEPER DOWN! ⚔"); Sound.bossDown(); }
+    else if (wasBoss && phase === 0){ banner("One down — beat the second!"); Sound.win(mult); }
+    else if (verdict.kind === "mirror"){ banner("✦ MIRROR PAIR! ✦"); Sound.mirror(); }
     else if (verdict.kind === "eclipse"){ banner("◐ ECLIPSE! ◐"); Sound.mirror(); }
     else if (verdict.kind === "trump"){ banner(mult >= 4 ? `TRUMP! COMBO ×${mult}` : "Trump wins!"); Sound.win(mult); }
     else { banner(mult >= 3 ? `COMBO ×${mult}!` : "You win the duel!"); Sound.win(mult); }
     const pill = $("#comboPill"); pill.classList.add("pop");
     setTimeout(()=> pill.classList.remove("pop"), 190);
   } else {
-    G.streak = 0; G.lives--;
+    G.streak = 0;
     playedEl.classList.add("loseDim"); if (houseEl) houseEl.classList.add("winGlow");
     stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
-    banner(G.lives > 0 ? "The House takes it…" : "Last lantern out!");
-    Sound.lose();
-    burst(640, 330, ["#8a7ab8","#5a4a8a","#c8b8e8"], 22, 3.2);
+    if (G.shield){
+      G.shield = false; /* the shield, not a lantern, takes the hit */
+      banner("🛡 Shield saves your lantern!"); Sound.shieldBreak();
+      burst(640, 330, ["#5ee8d2","#b8fff2","#ffffff"], 64, 6);
+    } else {
+      G.lives--;
+      banner(G.lives > 0 ? (wasBoss ? "The Gatekeeper holds…" : "The House takes it…")
+                         : "Last lantern out!");
+      Sound.lose();
+      burst(640, 330, ["#8a7ab8","#5a4a8a","#c8b8e8"], 22, 3.2);
+    }
   }
   renderHUD();
   setTimeout(() => {
     const idx = G.hand.indexOf(mine);
     if (idx >= 0) G.hand[idx] = drawCard();
     if (G.lives <= 0) return gameOver();
+    if (verdict.win && wasBoss && phase === 0){
+      /* second Gatekeeper card goes live; a little candle back for the effort */
+      G.bossPhase = 1; G.house = G.housePair[1]; G.busy = false;
+      G.timeLeft = Math.min(G.timeLeft + 3, G.timeMax);
+      Sound.flip(); renderHouse(true); renderHand(false); renderHUD();
+      return;
+    }
     if (G.winsInLevel >= 8) return levelClear();
     nextDuel(false);
   }, 1050);
@@ -768,9 +907,10 @@ function levelClear(){
   stage.dataset.theme = levelCfg(G.level).theme;
   $("#levelTitle").textContent = `Level ${G.level}`;
   $("#levelSub").textContent = "✦ " + levelCfg(G.level).name.toUpperCase() + " ✦";
-  $("#levelText").innerHTML = `Level bonus <b>+${bonus.toLocaleString("en-US")}</b> · a lantern relights.<br>` +
+  $("#levelText").innerHTML = `⚔ Gatekeeper down · level bonus <b>+${bonus.toLocaleString("en-US")}</b> · a lantern relights.<br>` +
     `The candle burns faster now — <b>${levelCfg(G.level).time}s</b> per duel` +
-    (G.level === 2 ? `, and <b>Eclipse</b> wild cards join your deck.` : `.`);
+    (G.level === 2 ? `, and <b>Eclipse</b> wild cards join your deck.` : `.`) +
+    `<br>Win 7 duels and the next Gatekeeper brings two cards again.`;
   showOverlay("levelOv"); Sound.level();
   for (let k = 0; k < 5; k++)
     setTimeout(()=> burst(240 + k*200, 210 + (k%2)*90,
@@ -809,8 +949,15 @@ setInterval(() => {
     const sec = Math.ceil(G.timeLeft);
     if (sec <= 3 && sec >= 1 && sec !== G.lastTickSec){ G.lastTickSec = sec; Sound.tick(); }
     if (G.timeLeft <= 0){
-      G.timeLeft = 0; G.busy = true; G.streak = 0; G.lives--;
-      banner("The candle dies…"); Sound.lose();
+      G.timeLeft = 0; G.busy = true; G.streak = 0;
+      if (G.shield){
+        G.shield = false;
+        banner("🛡 Shield saves your lantern!"); Sound.shieldBreak();
+        burst(640, 330, ["#5ee8d2","#b8fff2","#ffffff"], 64, 6);
+      } else {
+        G.lives--;
+        banner("The candle dies…"); Sound.lose();
+      }
       stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
       renderHUD();
       setTimeout(() => { if (G.lives <= 0) gameOver(); else nextDuel(false); }, 1050);
@@ -882,18 +1029,21 @@ $("#helpBtn").onclick = () => { if (G.state === "help"){ G.state = "playing"; sh
   const scene = +m[1];
   const stageState = (o) => { Object.assign(G, o); G.shownScore = G.score;
     stage.dataset.theme = levelCfg(G.level).theme; };
-  if (scene === 1){ /* cover: mid-duel, combo ×5, trump about to land */
-    stageState({ state:"playing", score:4850, streak:4, bestCombo:5, lives:3, level:2,
-      winsInLevel:5, totalWins:13, sel:2, timeMax:10, timeLeft:7.2, busy:false });
+  if (scene === 1){ /* cover: Gatekeeper boss duel — two House cards, shield up, combo ×5 */
+    stageState({ state:"playing", score:6850, streak:4, bestCombo:5, lives:3, level:2,
+      winsInLevel:7, totalWins:15, sel:2, timeMax:19, timeLeft:14.6, busy:false,
+      boss:true, bossPhase:0, shield:true });
     G.deck = buildDeck(2);
-    G.house = { suit:"moon", rank:7 };
+    G.housePair = [{ suit:"moon", rank:7 }, { suit:"star", rank:8 }];
+    G.house = G.housePair[0];
     G.hand = [{suit:"star",rank:4},{suit:"comet",rank:6},{suit:"sun",rank:9},
               {suit:"moon",rank:3},{suit:"star",rank:10}];
+    $("#hint").textContent = HINT_BOSS;
     showOverlay(null); renderHouse(false); renderHand(false); renderHUD();
     const el = $("#hand").children[2];
     el.style.transform = "translateY(-150px) rotate(-3deg) scale(1.13)";
     el.classList.add("winGlow"); el.style.zIndex = 25;
-    banner("TRUMP! COMBO ×5"); floatScore("+800", 848, 296);
+    banner("⚔ GATEKEEPER DUEL ⚔"); floatScore("COMBO ×5", 940, 210);
     burst(462, 296, ["#ffdf8a","#f79c2e","#ffe9b0","#ffffff"], 62, 5.6);
     burst(818, 296, ["#ffdf8a","#ffb3c8","#ffe9b0","#ffffff"], 62, 5.6);
     burst(430, 500, ["#ffb3c8","#ffd76e","#ffffff"], 30, 4.0);
@@ -906,7 +1056,7 @@ $("#helpBtn").onclick = () => { if (G.state === "help"){ G.state = "playing"; sh
     burst(980, 250, ["#5ee8d2","#f3c8ff","#ffffff"], 30, 4);
   } else if (scene === 3){ /* aurora level clear */
     stageState({ state:"level", score:9240, streak:6, bestCombo:7, lives:3, level:3,
-      winsInLevel:0, totalWins:24, timeMax:9, timeLeft:9 });
+      winsInLevel:0, totalWins:24, timeMax:9, timeLeft:9, shield:true, boss:false });
     G.deck = buildDeck(3);
     G.house = { suit:"star", rank:8 };
     G.hand = [{suit:"moon",rank:9},{suit:"sun",rank:5},{suit:"comet",rank:10},
@@ -914,14 +1064,15 @@ $("#helpBtn").onclick = () => { if (G.state === "help"){ G.state = "playing"; sh
     renderHouse(false); renderHand(false);
     $("#levelTitle").textContent = "Level 3";
     $("#levelSub").textContent = "✦ AURORA ARCADE ✦";
-    $("#levelText").innerHTML = "Level bonus <b>+1,000</b> · a lantern relights.<br>" +
+    $("#levelText").innerHTML = "⚔ Gatekeeper down · level bonus <b>+1,000</b> · a lantern relights.<br>" +
       "The candle burns faster now — <b>9s</b> per duel.";
     showOverlay("levelOv"); renderHUD();
     for (let k = 0; k < 5; k++)
       burst(240 + k*200, 200 + (k%2)*90, ["#ffd76e","#ff8ab8","#5ee8d2","#f3c8ff","#ffffff"], 62, 6.4);
   } else if (scene === 4){ /* eclipse at combo ×8, festival dawn */
     stageState({ state:"playing", score:16780, streak:7, bestCombo:8, lives:2, level:4,
-      winsInLevel:6, totalWins:31, sel:2, timeMax:7.5, timeLeft:5.6, busy:true });
+      winsInLevel:6, totalWins:31, sel:2, timeMax:7.5, timeLeft:5.6, busy:true,
+      shield:true, boss:false });
     G.deck = buildDeck(4);
     G.house = { suit:"sun", rank:10 };
     G.hand = [{suit:"moon",rank:8},{suit:"star",rank:6},{suit:"eclipse",rank:0},
